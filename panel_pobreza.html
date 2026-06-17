@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+
+<title>Panel de Indicadores CONEVAL</title>
+
+<script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+
+<script type="text/javascript">
+google.charts.load('current', {'packages':['corechart']});
+google.charts.setOnLoadCallback(drawCharts);
+
+function drawCharts(){
+
+  var data1 = google.visualization.arrayToDataTable([
+    ['Año','Pobreza'],
+    ['2008',44.4],
+    ['2010',46.1],
+    ['2012',45.5],
+    ['2014',46.2],
+    ['2016',43.6],
+    ['2018',41.9]
+  ]);
+
+  var chart1 = new google.visualization.LineChart(document.getElementById('grafico1'));
+  chart1.draw(data1, {
+    title:'Evolución de la pobreza en México'
+  });
+
+
+  var data2 = google.visualization.arrayToDataTable([
+    ['Año','Pobreza extrema'],
+    ['2008',11.0],
+    ['2010',11.3],
+    ['2012',9.8],
+    ['2014',9.5],
+    ['2016',7.6],
+    ['2018',7.4]
+  ]);
+
+  var chart2 = new google.visualization.AreaChart(document.getElementById('grafico2'));
+  chart2.draw(data2, {
+    title:'Pobreza extrema'
+  });
+
+
+  var data3 = google.visualization.arrayToDataTable([
+    ['Carencia','Porcentaje'],
+    ['Rezago educativo',16.9],
+    ['Salud',16.2],
+    ['Seguridad social',57.3],
+    ['Vivienda',11.1],
+    ['Servicios básicos',19.8],
+    ['Alimentación',20.4]
+  ]);
+
+  var chart3 = new google.visualization.BarChart(document.getElementById('grafico3'));
+  chart3.draw(data3, {
+    title:'Carencias sociales 2018'
+  });
+
+
+  var data4 = google.visualization.arrayToDataTable([
+    ['Condición','Porcentaje'],
+    ['Pobreza',41.9],
+    ['Vulnerable por carencias',29.3],
+    ['Vulnerable por ingresos',6.9],
+    ['No pobre y no vulnerable',21.9]
+  ]);
+
+  var chart4 = new google.visualization.PieChart(document.getElementById('grafico4'));
+  chart4.draw(data4, {
+    title:'Distribución de la población 2018'
+  });
+
+
+  var data5 = google.visualization.arrayToDataTable([
+    ['Categoría','Porcentaje'],
+    ['Pobreza',41.9],
+    ['No pobreza',58.1]
+  ]);
+
+  var chart5 = new google.visualization.PieChart(document.getElementById('grafico5'));
+  chart5.draw(data5, {
+    title:'Pobreza vs No pobreza',
+    pieHole:0.4
+  });
+
+}
+</script>
+
+</head>
+
+<body>
+
+<h1>Panel de Indicadores CONEVAL</h1>
+
+<div id="grafico1" style="width:900px; height:500px;"></div>
+<div id="grafico2" style="width:900px; height:500px;"></div>
+<div id="grafico3" style="width:900px; height:500px;"></div>
+<div id="grafico4" style="width:900px; height:500px;"></div>
+<div id="grafico5" style="width:900px; height:500px;"></div>
+
+</body>
+</html>
